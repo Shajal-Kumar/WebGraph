@@ -1,0 +1,7 @@
+streamlit
+streamlit-agraph
+pandas
+requests
+playwright
+tldextract
+networkx

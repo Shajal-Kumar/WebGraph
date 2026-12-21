@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════
+   AURORA — WebGraph
+   Palette 2: Violet → Aquamarine
+     Slate Blue    #5e60ce   primary UI
+     Cloudy Sky    #5390d9   hover / links
+     Sky Surge     #48bfe3   accent
+     Pearl Aqua    #64dfdf   data values
+     Aquamarine    #80ffdb   bright highlight
+     Indigo Bloom  #6930c3   deep accent / badges
+     BG            #0d1117   navy-tinted near-black
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+    /* Primary */
+    --primary:       #5e60ce;
+    --primary-dim:   #4a4ea8;
+    --primary-glow:  rgba(94, 96, 206, 0.18);
+
+    /* Hover / interactive */
+    --blue:          #5390d9;
+    --blue-glow:     rgba(83, 144, 217, 0.16);
+
+    /* Accent */
+    --sky:           #48bfe3;
+    --sky-glow:      rgba(72, 191, 227, 0.14);
+
+    /* Data values */
+    --aqua:          #64dfdf;
+    --aqua-glow:     rgba(100, 223, 223, 0.14);
+
+    /* Bright highlight */
+    --mint:          #80ffdb;
+    --mint-glow:     rgba(128, 255, 219, 0.12);
+
+    /* Deep accent */
+    --violet:        #6930c3;
+    --violet-glow:   rgba(105, 48, 195, 0.16);
+
+    /* Backgrounds — navy-tinted, never pure black */
+    --bg:            #0d1117;
+    --card:          #111827;
+    --card2:         #162032;
+    --card3:         #1a2740;
+
+    /* Borders — visible but not harsh */
+    --border:        #1e3448;
+    --border-bright: #2a4a6a;
+
+    /* Text */
+    --text:          #c8d8ea;   /* cool blue-white — easy on eyes */
+    --text-dim:      #4e6a8a;   /* muted blue-grey */
+}
+
+/* ── Base ────────────────────────────────────────────────────── */
+html, body, [class*="css"] {
+    font-family: 'Share Tech Mono', monospace !important;
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* ── Very faint scanline — atmospheric, not distracting ─────── */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 4px,
+        rgba(0, 0, 0, 0.06) 4px,
+        rgba(0, 0, 0, 0.06) 5px
+    );
+    pointer-events: none;
+    z-index: 9998;
+}
+
+#MainMenu, footer, header { visibility: hidden; }
+.block-container {
+    padding: 1rem 1.5rem !important;
+    max-width: 100% !important;
+}
+
+/* ── Title ───────────────────────────────────────────────────── */
+.pivot-title {
+    font-family: 'Orbitron', monospace !important;
+    font-weight: 900 !important;
+    font-size: 22px !important;
+    letter-spacing: 4px !important;
+    text-transform: uppercase !important;
+    background: linear-gradient(90deg, var(--primary), var(--sky), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(94,96,206,0.4));
+}
+.pivot-title em {
+    background: linear-gradient(90deg, var(--aqua), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', monospace !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    color: var(--blue) !important;
+    text-shadow: none !important;
+}
+
+/* ── Metric cards ────────────────────────────────────────────── */
+[data-testid="metric-container"] {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-top: 2px solid var(--primary) !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+[data-testid="metric-container"]::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0; left: 0; right: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, var(--aqua), transparent) !important;
+    opacity: 0.25 !important;
+}
+[data-testid="metric-container"] label {
+    color: var(--text-dim) !important;
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    font-family: 'Orbitron', monospace !important;
+}
+[data-testid="metric-container"] [data-testid="stMetricValue"] {
+    font-family: 'Orbitron', monospace !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: var(--aqua) !important;
+    text-shadow: none !important;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0f1923 0%, var(--bg) 100%) !important;
+    border-right: 1px solid var(--border) !important;
+    box-shadow: 2px 0 16px rgba(0,0,0,0.3) !important;
+}
+[data-testid="stSidebar"] .block-container {
+    padding: 1rem !important;
+}
+
+/* ── Text inputs ─────────────────────────────────────────────── */
+.stTextInput input, input[type="text"], input[type="password"] {
+    background: var(--card2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+    color: var(--text) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+    font-size: 12px !important;
+    caret-color: var(--aqua) !important;
+}
+.stTextInput input:focus, input[type="text"]:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(94,96,206,0.25) !important;
+    outline: none !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.stButton > button {
+    background: var(--card2) !important;
+    border: 1px solid var(--border-bright) !important;
+    color: var(--text) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    border-radius: 5px !important;
+    padding: 8px 20px !important;
+    transition: all 0.15s ease !important;
+    width: 100% !important;
+    text-shadow: none !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25) !important;
+}
+.stButton > button:hover {
+    background: var(--card3) !important;
+    border-color: var(--primary) !important;
+    color: var(--aqua) !important;
+    box-shadow: 0 2px 12px rgba(94,96,206,0.2) !important;
+    transform: translateY(-1px) !important;
+}
+.stButton > button:active { transform: translateY(0) !important; }
+
+/* Primary button */
+[data-testid="stBaseButton-primary"] {
+    background: var(--primary) !important;
+    border: 1px solid var(--primary) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 12px rgba(94,96,206,0.35) !important;
+    text-shadow: none !important;
+}
+[data-testid="stBaseButton-primary"]:hover {
+    background: var(--blue) !important;
+    border-color: var(--blue) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 18px rgba(83,144,217,0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Secondary button */
+[data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-dim) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+[data-testid="stBaseButton-secondary"]:hover {
+    border-color: var(--primary) !important;
+    color: var(--text) !important;
+    background: var(--card2) !important;
+    box-shadow: none !important;
+}
+
+/* ── Inspector card ──────────────────────────────────────────── */
+.inspector-card {
+    background: var(--card2) !important;
+    border: 1px solid var(--border) !important;
+    border-left: 2px solid var(--primary) !important;
+    border-radius: 6px !important;
+    padding: 14px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+.inspector-card::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0; left: 0; right: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg,
+        transparent, var(--sky), var(--aqua), transparent
+    ) !important;
+    opacity: 0.4 !important;
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge {
+    display: inline-block !important;
+    padding: 2px 10px !important;
+    border-radius: 4px !important;
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 10px !important;
+    font-family: 'Orbitron', monospace !important;
+}
+.badge-origin {
+    background: rgba(72,191,227,0.10) !important;
+    border: 1px solid var(--sky) !important;
+    color: var(--sky) !important;
+}
+.badge-hash {
+    background: rgba(105,48,195,0.10) !important;
+    border: 1px solid var(--violet) !important;
+    color: #a07de0 !important;
+}
+.badge-site {
+    background: rgba(94,96,206,0.10) !important;
+    border: 1px solid var(--primary) !important;
+    color: var(--primary) !important;
+}
+.badge-hc {
+    background: rgba(100,223,223,0.10) !important;
+    border: 1px solid var(--aqua) !important;
+    color: var(--aqua) !important;
+}
+
+/* ── Info rows ───────────────────────────────────────────────── */
+.info-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 5px 0 !important;
+    font-size: 11px !important;
+}
+.info-row:last-child { border-bottom: none !important; }
+.info-key { color: var(--text-dim) !important; }
+.info-val {
+    color: var(--aqua) !important;
+    text-align: right !important;
+    word-break: break-all !important;
+    max-width: 65% !important;
+    text-shadow: none !important;
+}
+
+/* ── Hash chips ──────────────────────────────────────────────── */
+.hash-chip {
+    background: rgba(94,96,206,0.08) !important;
+    border: 1px solid var(--border-bright) !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 10px !important;
+    color: var(--text-dim) !important;
+    margin-bottom: 3px !important;
+    word-break: break-all !important;
+    font-family: 'Share Tech Mono', monospace !important;
+}
+
+/* ── Progress & spinner ──────────────────────────────────────── */
+.stProgress > div > div {
+    background: linear-gradient(90deg, var(--primary), var(--sky), var(--aqua)) !important;
+    box-shadow: none !important;
+}
+.stSpinner > div { border-top-color: var(--primary) !important; }
+
+/* ── Expander ────────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+    background: var(--card2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+    font-size: 12px !important;
+    color: var(--text) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+}
+.streamlit-expanderHeader:hover {
+    border-color: var(--primary) !important;
+    color: var(--aqua) !important;
+}
+.streamlit-expanderContent {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-top: none !important;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+    background: var(--card) !important;
+    border-bottom: 1px solid var(--border) !important;
+    gap: 0 !important;
+}
+.stTabs [data-baseweb="tab"] {
+    background: transparent !important;
+    color: var(--text-dim) !important;
+    font-family: 'Orbitron', monospace !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    border-bottom: 2px solid transparent !important;
+    padding: 8px 20px !important;
+    transition: all 0.15s !important;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text) !important;
+}
+.stTabs [aria-selected="true"] {
+    color: var(--aqua) !important;
+    border-bottom: 2px solid var(--aqua) !important;
+    background: rgba(100,223,223,0.05) !important;
+    text-shadow: none !important;
+}
+
+/* ── Dataframe ───────────────────────────────────────────────── */
+.stDataFrame {
+    font-size: 11px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+}
+
+/* ── Divider ─────────────────────────────────────────────────── */
+hr {
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg,
+        transparent, var(--border-bright), transparent
+    ) !important;
+    opacity: 0.8 !important;
+    margin: 8px 0 !important;
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.stAlert {
+    background: var(--card2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+    color: var(--text) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+}
+[data-testid="stAlert"][kind="warning"],
+div[data-testid="stAlert"] {
+    border-left: 3px solid var(--sky) !important;
+}
+[data-testid="stAlert"][kind="info"] {
+    border-left: 3px solid var(--primary) !important;
+}
+[data-testid="stAlert"][kind="success"] {
+    border-left: 3px solid var(--mint) !important;
+}
+[data-testid="stAlert"][kind="error"] {
+    border-left: 3px solid #f94144 !important;
+}
+
+/* ── File uploader ───────────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+    background: var(--card2) !important;
+    border: 1px dashed var(--border-bright) !important;
+    border-radius: 5px !important;
+}
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--primary) !important;
+}
+
+/* ── Checkbox / Radio ────────────────────────────────────────── */
+.stCheckbox label, .stRadio label {
+    font-size: 12px !important;
+    color: var(--text) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ── Text selection ──────────────────────────────────────────── */
+::selection {
+    background: rgba(94,96,206,0.35);
+    color: var(--mint);
+}
+
+/* ── Link buttons ────────────────────────────────────────────── */
+a[data-testid="stLinkButton"] {
+    color: var(--blue) !important;
+    border-color: var(--border-bright) !important;
+    text-shadow: none !important;
+    border-radius: 5px !important;
+}
+a[data-testid="stLinkButton"]:hover {
+    border-color: var(--primary) !important;
+    color: var(--aqua) !important;
+}
+
+/* ── List view screenshot clipping ──────────────────────────── */
+/* Prevent st.image from adding bottom margin inside fixed-height containers */
+[data-testid="stImage"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+}
+[data-testid="stImage"] > img {
+    display: block !important;
+    margin: 0 !important;
+}

@@ -1,0 +1,23 @@
+# Quick start:  docker compose up --build   →  http://localhost:8501
+#
+# The port is bound to localhost only. WebGraph has no authentication, so do
+# not expose it to a network you don't trust. To allow LAN access, change
+# "127.0.0.1:8501:8501" to "8501:8501" at your own risk.
+
+services:
+  webgraph:
+    build: .
+    image: webgraph:latest
+    container_name: webgraph
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      # Set in .env (see .env.example) or paste the key in the sidebar.
+      - URLSCAN_API_KEY=${URLSCAN_API_KEY:-}
+    volumes:
+      - ./reports:/app/reports
+    restart: unless-stopped
+    # Required for Chromium (evidence capture)
+    security_opt:
+      - seccomp:unconfined
+    shm_size: "1gb"

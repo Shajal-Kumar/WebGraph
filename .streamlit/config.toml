@@ -1,0 +1,22 @@
+[logger]
+level = "error"
+
+[client]
+showErrorDetails = false
+showSidebarNavigation = true
+toolbarMode = "minimal"
+
+[theme]
+base                     = "dark"
+primaryColor             = "#5e60ce"
+backgroundColor          = "#0d1117"
+secondaryBackgroundColor = "#111827"
+textColor                = "#c8d8ea"
+font                     = "monospace"
+
+[server]
+headless             = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
