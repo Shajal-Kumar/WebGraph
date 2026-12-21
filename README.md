@@ -1,10 +1,6 @@
 ![WebGraph banner](assets/Webgraph.png)
 
-# WebGraph
-
 **Map phishing infrastructure from a single urlscan.io scan.** Give WebGraph one suspicious domain and it pivots on shared resource hashes to find other sites built from the same kit, then draws the result as an interactive graph you can explore and capture evidence from.
-
-> **Status: early (v0.1).** It works, it's rough, and it's being rebuilt in the open. See the [roadmap](#roadmap) for where it's going and [what it can't do yet](#limitations).
 
 ![WebGraph demo](assets/Webgraph%20Demo.gif)
 
@@ -101,6 +97,3 @@ Playwright runs in its own subprocess (`capture_worker.py`) because it can't lau
 
 Issues and pull requests are welcome. If you're reporting a bug, include what you scanned (defanged, please: `example[.]com`) and what you expected. Please don't paste live victim data or credentials into issues.
 
-## License
-
-Apache 2.0. See [LICENSE](LICENSE).
